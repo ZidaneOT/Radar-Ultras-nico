@@ -1,0 +1,250 @@
+import React from 'react';
+import { Radar, Zap, Waves, Shield, Activity, Code, Brain, Eye, Terminal } from 'lucide-react';
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white">
+      {/* Header */}
+      <header className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"></div>
+        <div className="relative container mx-auto px-6 py-16 text-center">
+          <div className="flex justify-center mb-6">
+            <div className="bg-blue-500/20 p-4 rounded-full">
+              <Radar className="w-16 h-16 text-blue-400" />
+            </div>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            Radar Ultrasónico
+          </h1>
+          <p className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto">
+            Proyecto de Física Moderna – Universidad de La Guajira
+          </p>
+        </div>
+      </header>
+
+      {/* Introduction */}
+      <section className="container mx-auto px-6 py-16">
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
+            <h2 className="text-3xl font-bold mb-6 text-blue-400 flex items-center gap-3">
+              <Brain className="w-8 h-8" />
+              Introducción al Proyecto
+            </h2>
+            <p className="text-lg text-slate-300 leading-relaxed mb-4">
+              En muchos de nuestros proyectos, tenemos la necesidad de sensar nuestro entorno, saber si en frente hay un obstáculo y a qué distancia se encuentra. 
+              El sensor HC-SR04 nos permite hacer eso.
+            </p>
+            <p className="text-lg text-slate-300 leading-relaxed">
+              El sensor HC-SR04 es un sensor de distancia de bajo costo, su uso es muy frecuente en la robótica. 
+              Utiliza transductores de ultrasonido para detectar objetos. Su funcionamiento consiste en emitir un sonido ultrasónico por uno de sus transductores, 
+              y esperar que el sonido rebote de algún objeto presente; el eco es captado por el segundo transductor. 
+              La distancia es proporcional al tiempo que demora en llegar el eco.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* How it Works */}
+      <section className="container mx-auto px-6 py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold mb-4 text-blue-400">Principio Físico</h2>
+          <p className="text-xl text-slate-300 max-w-2xl mx-auto">
+            Funcionamiento basado en el eco ultrasónico y la velocidad del sonido
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="bg-purple-500/20 p-3 rounded-lg">
+                <Waves className="w-8 h-8 text-purple-400" />
+              </div>
+              <h3 className="text-2xl font-bold text-purple-400">Ecuación Física</h3>
+            </div>
+            <div className="bg-slate-900/70 rounded-lg p-4 mb-4 text-center">
+              <p className="text-blue-300 text-lg font-mono">v = d / t</p>
+              <p className="text-slate-400 text-sm mt-2">Velocidad = Distancia / Tiempo</p>
+            </div>
+            <p className="text-slate-300 leading-relaxed">
+              La velocidad del sonido en el aire es aproximadamente 340 m/s (o 0.034 cm/μs). 
+              Como el sonido recorre el doble de la distancia (ida y vuelta), usamos:
+            </p>
+          </div>
+
+          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="bg-green-500/20 p-3 rounded-lg">
+                <Activity className="w-8 h-8 text-green-400" />
+              </div>
+              <h3 className="text-2xl font-bold text-green-400">Fórmula Final</h3>
+            </div>
+            <div className="bg-slate-900/70 rounded-lg p-4 mb-4 text-center">
+              <p className="text-green-300 text-lg font-mono">d = t / 59</p>
+              <p className="text-slate-400 text-sm mt-2">Distancia (cm) = Tiempo (μs) ÷ 59</p>
+            </div>
+            <p className="text-slate-300 leading-relaxed">
+              Esta simplificación surge de: d = (t × 0.034) / 2 → d = t / 58.8 ≈ t / 59
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Components */}
+      <section className="container mx-auto px-6 py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold mb-4 text-blue-400">Materiales Necesarios</h2>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700 text-center">
+            <div className="bg-blue-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Zap className="w-8 h-8 text-blue-400" />
+            </div>
+            <h3 className="text-xl font-bold mb-2">Arduino Uno R3</h3>
+            <p className="text-slate-300 text-sm">
+              Placa de desarrollo (cualquier modelo de Arduino sirve)
+            </p>
+          </div>
+
+          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700 text-center">
+            <div className="bg-red-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Shield className="w-8 h-8 text-red-400" />
+            </div>
+            <h3 className="text-xl font-bold mb-2">Sensor HC-SR04</h3>
+            <p className="text-slate-300 text-sm">
+              Módulo ultrasónico con transductor emisor y receptor
+            </p>
+          </div>
+
+          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700 text-center">
+            <div className="bg-yellow-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Code className="w-8 h-8 text-yellow-400" />
+            </div>
+            <h3 className="text-xl font-bold mb-2">Protoboard y Cables</h3>
+            <p className="text-slate-300 text-sm">
+              Para realizar las conexiones eléctricas
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Connection Diagram */}
+      <section className="container mx-auto px-6 py-16">
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
+            <h2 className="text-3xl font-bold mb-6 text-blue-400 flex items-center gap-3">
+              <Eye className="w-8 h-8" />
+              Conexiones Eléctricas
+            </h2>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 bg-red-500 rounded"></div>
+                <span className="text-slate-300">VCC → 5V Arduino</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 bg-black rounded"></div>
+                <span className="text-slate-300">GND → GND Arduino</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 bg-blue-500 rounded"></div>
+                <span className="text-slate-300">Trigger → Pin 2 Arduino</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-4 h-4 bg-green-500 rounded"></div>
+                <span className="text-slate-300">Echo → Pin 3 Arduino</span>
+              </div>
+            </div>
+            <p className="text-slate-300 text-sm italic mt-4">
+              ⚠️ Todas las conexiones se realizan con el Arduino apagado (desconectado de la PC o fuente externa)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Arduino Code */}
+      <section className="container mx-auto px-6 py-16">
+        <div className="max-w-5xl mx-auto">
+          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
+            <h2 className="text-3xl font-bold mb-6 text-blue-400 flex items-center gap-3">
+              <Terminal className="w-8 h-8" />
+              Código Arduino Completo
+            </h2>
+            <div className="bg-slate-900 rounded-xl p-6 overflow-x-auto">
+              <pre className="text-green-400 text-sm md:text-base font-mono whitespace-pre-wrap">
+{`const int Trigger = 2;   // Pin digital 2 para el Trigger del sensor
+const int Echo = 3;       // Pin digital 3 para el Echo del sensor
+
+void setup() {
+  Serial.begin(9600);     // Inicializamos la comunicación serial
+  pinMode(Trigger, OUTPUT); // Pin como salida
+  pinMode(Echo, INPUT);     // Pin como entrada
+  digitalWrite(Trigger, LOW); // Inicializamos el pin con 0
+}
+
+void loop() {
+  long t; // Tiempo que demora en llegar el eco
+  long d; // Distancia en centímetros
+
+  digitalWrite(Trigger, HIGH);
+  delayMicroseconds(10);    // Enviamos un pulso de 10us
+  digitalWrite(Trigger, LOW);
+  
+  t = pulseIn(Echo, HIGH); // Obtenemos el ancho del pulso
+  d = t / 59;              // Escalamos el tiempo a una distancia en cm
+  
+  Serial.print("Distancia: ");
+  Serial.print(d);         // Enviamos serialmente el valor de la distancia
+  Serial.println(" cm");
+  delay(100);              // Hacemos una pausa de 100ms
+}`}
+              </pre>
+            </div>
+            <div className="mt-6 bg-blue-900/30 border border-blue-700 rounded-lg p-4">
+              <h3 className="font-bold text-blue-300 mb-2">Instrucciones de uso:</h3>
+              <ol className="text-slate-300 text-sm space-y-1 list-decimal list-inside">
+                <li>Conecte el Arduino y cargue el programa</li>
+                <li>Abra el Monitor Serial (Herramientas → Monitor Serial)</li>
+                <li>Coloque un objeto frente al sensor y observe los valores de distancia</li>
+                <li>La distancia se actualiza cada 100ms</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Applications */}
+      <section className="container mx-auto px-6 py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold mb-4 text-blue-400">Aplicaciones Prácticas</h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {[
+            "Robots evitadores de obstáculos",
+            "Sistemas de estacionamiento automático",
+            "Medición de niveles en tanques",
+            "Dispositivos de asistencia para ciegos",
+            "Control de acceso por proximidad",
+            "Experimentos educativos de física"
+          ].map((app, index) => (
+            <div key={index} className="bg-slate-800/30 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-blue-500 transition-colors">
+              <div className="text-blue-400 font-medium">{app}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-700 py-8">
+        <div className="container mx-auto px-6 text-center">
+          <p className="text-slate-400">
+            Proyecto de Física Moderna • Universidad de La Guajira
+          </p>
+          <p className="text-slate-500 text-sm mt-2">
+            Facultad de Ingeniería • Programa de Ingeniería Electrónica
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
